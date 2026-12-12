@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Persistent survival career statistics for an authenticated player.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "highestWave": {
+          "type": "number"
+        },
+        "totalKills": {
+          "type": "number"
+        },
+        "totalHeadshots": {
+          "type": "number"
+        },
+        "totalScrap": {
+          "type": "number"
+        },
+        "gamesPlayed": {
+          "type": "number"
+        },
+        "missionsCompleted": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "highestWave",
+        "totalKills",
+        "totalHeadshots",
+        "totalScrap",
+        "gamesPlayed",
+        "missionsCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MissionProgress": {
+      "title": "MissionProgress",
+      "description": "Tracks a player's progress and completion state for a specific survival mission.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "missionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "progress": {
+          "type": "number"
+        },
+        "target": {
+          "type": "number"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "claimed": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "missionId",
+        "progress",
+        "target",
+        "completed",
+        "claimed",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Verified survival run record submitted to the global leaderboard.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "score": {
+          "type": "number"
+        },
+        "waveReached": {
+          "type": "number"
+        },
+        "kills": {
+          "type": "number"
+        },
+        "headshots": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["solo", "coop"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["normal", "hard", "nightmare"]
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "playerName",
+        "score",
+        "waveReached",
+        "kills",
+        "headshots",
+        "accuracy",
+        "mode",
+        "difficulty",
+        "durationSec",
+        "createdAt"
+      ]
+    },
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "Lobby metadata for an online co-op zombie survival room.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[A-Z0-9]{6}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "hostUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "playing", "finished"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["normal", "hard", "nightmare"]
+        },
+        "maxPlayers": {
+          "type": "number"
+        },
+        "playerCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "hostUid",
+        "hostName",
+        "status",
+        "difficulty",
+        "maxPlayers",
+        "playerCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomMember": {
+      "title": "RoomMember",
+      "description": "Player membership and ready state inside a co-op multiplayer room.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "weaponId": {
+          "type": "string",
+          "enum": ["pistol", "rifle", "shotgun", "marksman"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "ready",
+        "weaponId",
+        "joinedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{uid}": {
+      "schema": {
+        "$ref": "#/entities/PlayerProfile"
+      },
+      "description": "Player career profile document keyed by Firebase Auth UID."
+    },
+    "/players/{uid}/missions/{missionId}": {
+      "schema": {
+        "$ref": "#/entities/MissionProgress"
+      },
+      "description": "Mission progress records owned by the parent player profile."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Global leaderboard survival run entries."
+    },
+    "/rooms/{roomId}": {
+      "schema": {
+        "$ref": "#/entities/MultiplayerRoom"
+      },
+      "description": "Co-op multiplayer room directory entries."
+    },
+    "/rooms/{roomId}/members/{uid}": {
+      "schema": {
+        "$ref": "#/entities/RoomMember"
+      },
+      "description": "Active squad members inside a multiplayer room."
+    }
+  }
+}

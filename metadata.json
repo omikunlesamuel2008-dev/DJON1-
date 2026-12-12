@@ -1,0 +1,6 @@
+{
+  "name": "DEADLINE: Sector 9",
+  "description": "3D tactical zombie survival game with algorithmic horde AI, co-op multiplayer rooms, mission contracts, and global Firebase leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
